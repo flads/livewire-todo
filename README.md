@@ -27,7 +27,7 @@ And of course Livewire TODO itself is open source with a [public repository](htt
 Install the dependencies and devDependencies:
 
 ```sh
-$ cd laravel-restaurant
+$ cd livewire-todo
 $ composer install
 ```
 
