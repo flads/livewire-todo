@@ -176,3 +176,7 @@ button.btn-todo:hover {
         margin-bottom: 0;
     }
 }
+
+[x-cloak] {
+    display: none;
+}

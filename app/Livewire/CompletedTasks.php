@@ -1,30 +1,29 @@
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Livewire;
 
 use App\Models\Task;
 use Carbon\Carbon;
 use Livewire\Component;
+use Livewire\Attributes\On;
 
 class CompletedTasks extends Component
 {
     public $tasks;
-
-    protected $listeners = [
-        'taskAdded',
-        'taskCompleted'
-    ];
+    public $task;
 
     public function mount()
     {
         $this->getTasks();
     }
 
+    #[On('taskAdded')]
     public function taskAdded()
     {
         $this->getTasks();
     }
 
+    #[On('taskCompleted')]
     public function taskCompleted()
     {
         $this->getTasks();
@@ -57,7 +56,7 @@ class CompletedTasks extends Component
 
         $this->mount();
 
-        $this->emit('taskReturned');
+        $this->dispatch('taskReturned');
     }
 
     public function deleteTask($id)

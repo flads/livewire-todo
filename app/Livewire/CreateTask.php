@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Livewire;
 
 use Livewire\Component;
 use App\Models\Task;
@@ -21,7 +21,7 @@ class CreateTask extends Component
 
         $this->description = '';
 
-        $this->emit('taskAdded');
+        $this->dispatch('taskAdded');
     }
 
     public function createTask()

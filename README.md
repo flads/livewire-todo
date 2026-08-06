@@ -24,11 +24,18 @@ And of course Livewire TODO itself is open source with a [public repository](htt
 
 ### Installation
 
+Requirements:
+
+- PHP 8.2+
+- Composer 2+
+- Node.js 18+
+
 Install the dependencies and devDependencies:
 
 ```sh
 $ cd livewire-todo
 $ composer install
+$ npm install
 ```
 
 Create your .env file and generate the application key:
@@ -44,6 +51,56 @@ Run migrations and start the server:
 $ php artisan migrate
 $ php artisan serve
 ```
+
+### Tests
+
+Run the automated test suite:
+
+```sh
+$ ./vendor/bin/phpunit
+```
+
+### Frontend (Vite)
+
+Run the Vite dev server:
+
+```sh
+$ npm run dev
+```
+
+Build frontend assets for production:
+
+```sh
+$ npm run build
+```
+
+### Deploy / Update Order
+
+Recommended command order for servers:
+
+```sh
+# 1) Pull latest changes
+$ git pull
+
+# 2) PHP dependencies
+$ composer install --no-interaction --prefer-dist --optimize-autoloader
+
+# 3) Node dependencies + frontend build
+$ npm ci
+$ npm run build
+
+# 4) Laravel caches and database
+$ php artisan migrate --force
+$ php artisan optimize:clear
+$ php artisan config:cache
+$ php artisan route:cache
+$ php artisan view:cache
+```
+
+Notes:
+
+- `php artisan optimize:clear` is important after major Livewire upgrades.
+- Feature tests use `withoutVite()` in the base test case, so they do not require `public/build/manifest.json`.
 
 ### Development
 

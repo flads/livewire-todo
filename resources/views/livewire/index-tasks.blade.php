@@ -19,7 +19,3 @@
         </ul>
     </div>
 </div>
-
-<style>
-    [x-cloak] { display: none; }
-</style>

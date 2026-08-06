@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Livewire;
 
 use App\Models\Task;
 use Livewire\Component;
+use Livewire\Attributes\On;
 
 class EditTask extends Component
 {
@@ -12,10 +13,6 @@ class EditTask extends Component
 
     protected $rules = [
         'description' => 'required|max:100|string'
-    ];
-
-    protected $listeners = [
-        'editingTask'
     ];
 
     public function mount()
@@ -31,9 +28,10 @@ class EditTask extends Component
 
         $this->task = null;
 
-        $this->emit('taskEdited');
+        $this->dispatch('taskEdited');
     }
 
+    #[On('editingTask')]
     public function editingTask()
     {
         $this->getTask();

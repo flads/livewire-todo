@@ -1,9 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Livewire\CreateTask;
-use App\Http\Livewire\ShowTask;
-use App\Http\Livewire\StoreTask;
+use App\Livewire\CreateTask;
 
 /*
 |--------------------------------------------------------------------------

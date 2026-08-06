@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Livewire;
 
 use App\Models\Task;
 use Livewire\Component;
 use Carbon\Carbon;
+use Livewire\Attributes\On;
 
 class IndexTasks extends Component
 {
@@ -12,27 +13,24 @@ class IndexTasks extends Component
 
     public $task;
 
-    protected $listeners = [
-        'taskAdded',
-        'taskEdited',
-        'taskReturned'
-    ];
-
     public function mount()
     {
         $this->getTasks();
     }
 
+    #[On('taskAdded')]
     public function taskAdded()
     {
         $this->getTasks();
     }
 
+    #[On('taskEdited')]
     public function taskEdited()
     {
         $this->getTasks();
     }
 
+    #[On('taskReturned')]
     public function taskReturned()
     {
         $this->getTasks();
@@ -46,7 +44,7 @@ class IndexTasks extends Component
 
         $this->mount();
 
-        $this->emit('taskCompleted');
+        $this->dispatch('taskCompleted');
     }
 
     public function editTask($id)
@@ -61,7 +59,7 @@ class IndexTasks extends Component
 
             $this->mount();
 
-            $this->emit('editingTask');
+            $this->dispatch('editingTask');
         }
     }
 
