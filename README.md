@@ -1,3 +1,5 @@
+
+
 # Livewire TODO
 
 [![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/flads/livewire-todo/issues)
@@ -62,7 +64,7 @@ $ ./vendor/bin/phpunit
 
 ### Frontend (Vite)
 
-Run the Vite dev server:
+Run the Vite dev server alongside `php artisan serve`:
 
 ```sh
 $ npm run dev
